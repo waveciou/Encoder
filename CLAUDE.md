@@ -91,6 +91,11 @@ npx jest src/test/encodeHandler.test.ts
 
 ts-jest 使用 ESM preset（`ts-jest/presets/js-with-ts-esm`），與 TypeScript 6.0 相容性需 `tsconfig.json` 顯式指定 `rootDir`、`types: ["jest", "node"]` 與 `ignoreDeprecations: "6.0"`。
 
+### Lint 與相依套件
+
+- ESLint 9 使用 flat config（`eslint.config.mjs`），執行 `npx eslint src`。`eslint-plugin-react` 7.x 尚不支援 ESLint 10，升級前需先確認。
+- `package.json` 的 `overrides` 強制 jest 30 內部改用 `glob@15`，並讓 `test-exclude` 改用 `minimatch@11`，用以修正 `npm audit` 回報的弱點。jest 官方更新這些相依後即可移除。
+
 ### Build 輸出結構
 
 ```
