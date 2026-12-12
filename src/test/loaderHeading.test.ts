@@ -13,3 +13,8 @@ test('encode', () => {
 test('decode', () => {
   expect(loaderHeading('decode')).toBe('Decoding...');
 });
+
+test('其他值', () => {
+  expect(loaderHeading('')).toBe('Loading...');
+  expect(loaderHeading('unknown')).toBe('Loading...');
+});
