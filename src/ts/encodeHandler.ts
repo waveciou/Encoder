@@ -18,8 +18,9 @@ const encodeHandler = (
   // 把字串轉成陣列
   const strArray: string[] = plaintext.split('');
 
-  // 公用常數
-  const publicConst: number = testPublicConst ?? getRandomNumber(0, 9);
+  // 公用常數（getRandomNumber 不包含 max，所以傳入質數表長度才能取到 0–9）
+  const publicConst: number =
+    testPublicConst ?? getRandomNumber(0, $config.prime.length);
 
   const result: string[] = strArray.map((item: string, index: number) => {
     // 把明文轉成 unicode
